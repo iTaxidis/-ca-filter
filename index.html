@@ -200,7 +200,7 @@ a.ext:hover{color:#fff;border-bottom-color:#fff}
 </head>
 <body>
 <div class="wrap">
-<header><span class="dot"></span><h1>CA Filter</h1><span class="ver">v15 · 27 Nov</span></header>
+<header><span class="dot"></span><h1>CA Filter</h1><span class="ver">v16 · 27 Nov</span></header>
 <div class="sub">Paste a contract or pair address. <b>DexScreener · Blockscout · GoPlus · HEY</b> — read automatically, plus holders, 24h wallet flow, fib levels and the trade-plan arithmetic.</div>
 
 <div class="card bar">
@@ -478,7 +478,7 @@ function render(){
     var s=h.latest_meaningful_ship;
     if(s&&s.timestamp){ a.shipT=s.timestamp; a.shipTitle=s.title; a.shipDays=Math.floor((Date.now()-new Date(s.timestamp).getTime())/86400000); }
     if(h.last_activity_at) a.actDays=Math.floor((Date.now()-new Date(h.last_activity_at).getTime())/86400000);
-    a.market=h.market_status;
+    a.market=(h.market_status&&typeof h.market_status==="object")?(h.market_status.label||h.market_status.status||null):h.market_status;
   } else { a.hey=false; a.heySt=D.hey.st; }
 
   if(D.gp&&D.gp.ok&&D.gp.j&&D.gp.j.result){
